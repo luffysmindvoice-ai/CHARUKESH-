@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 10 State Board Learning Hub</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f8f9fa; color: #333; }
+        
+        /* Navigation & Headers */
+        header { background: #1a365d; color: white; padding: 1.5rem; text-align: center; }
+        nav { background: #2b6cb0; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav button { background: none; border: none; color: white; padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        nav button:hover, nav button.active { background: #2c5282; font-weight: bold; }
+
+        /* Main Container */
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        
+        /* Instructions Section */
+        .instructions-card { background: #ebf8ff; border-left: 5px solid #3182ce; padding: 1.5rem; border-radius: 4px; margin-bottom: 2rem; }
+        .instructions-card h2 { color: #2b6cb0; margin-bottom: 0.5rem; }
+        .instructions-card ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+
+        /* Content Display */
+        .content-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .chapter-btn { background: #edf2f7; border: 1px solid #cbd5e0; padding: 0.5rem 1rem; margin-right: 0.5rem; margin-bottom: 1rem; cursor: pointer; border-radius: 4px; }
+        .chapter-btn.active { background: #3182ce; color: white; border-color: #3182ce; }
+
+        /* Quiz Styling */
+        .quiz-box { background: #f7fafc; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 6px; margin-top: 1.5rem; }
+        .question-item { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #edf2f7; }
+        .option-label { display: block; margin: 0.5rem 0; cursor: pointer; }
+        .btn-submit { background: #38a169; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 4px; cursor: pointer; margin-top: 1rem; }
+        .btn-submit:hover { background: #2f855a; }
+        .score-display { margin-top: 1rem; font-size: 1.2rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Class 10 State Board Portal</h1>
+    <p>Complete Syllabus, Chapter Notes & Interactive Assessment</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="loadSubject('tamil')">தமிழ் (Tamil)</button>
+    <button class="nav-btn" onclick="loadSubject('english')">English</button>
+    <button class="nav-btn" onclick="loadSubject('maths')">Mathematics</button>
+    <button class="nav-btn" onclick="loadSubject('science')">Science</button>
+    <button class="nav-btn" onclick="loadSubject('social')">Social Science</button>
+</nav>
+
+<div class="container">
+    
+    <!-- Instructions Block -->
+    <div class="instructions-card">
+        <h2>📌 Student Instructions</h2>
+        <ul>
+            <li>Select your subject from the top navigation bar.</li>
+            <li>Choose a chapter to view key notes, important summaries, and detailed concepts.</li>
+            <li>Scroll down to the quiz section for each chapter to test your knowledge.</li>
+            <li>Select an option for each question and click <strong>Submit Assessment</strong> to view your detailed score.</li>
+        </ul>
+    </div>
+
+    <!-- Main Dynamic Section -->
+    <div class="content-card">
+        <h2 id="subject-title">Subject Title</h2>
+        <div id="chapter-list"></div>
+        <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;">
+        <div id="chapter-content"></div>
+        <div id="quiz-section" class="quiz-box"></div>
+    </div>
+
+</div>
+
+<script>
+// Scalable Data Structure for Class 10 Content & Multiple Questions
+const portalData = {
+    tamil: {
+        title: "தமிழ் (Tamil) - பத்தாம் வகுப்பு",
+        chapters: [
+            {
+                name: "இயல் 1: அன்னை மொழியே",
+                notes: "பாவலரேறு பெருஞ்சித்திரனாரின் தமிழ் வாழ்த்து உணர்த்தும் அன்னை மொழியின் பெருமைகளும் வரலாற்றுத் தொன்மைகளும்.",
+                quiz: [
+                    { q: "1. 'அன்னை மொழியே' கவிதையின் ஆசிரியர் யார்?", options: ["பாரதியார்", "பாவலரேறு பெருஞ்சித்திரனார்", "பாரதிதாசன்", "நாமக்கல் கவிஞர்"], ans: 1 },
+                    { q: "2. கணிச்சாறு நூலின் ஆசிரியர் யார்?", options: ["பெருஞ்சித்திரனார்", "சுரதா", "முடியரசன்", "கண்ணதாசன்"], ans: 0 },
+                    { q: "3. 'செந்தமிழே' பிரித்து எழுதுக:", options: ["செம்மை + தமிழே", "செந் + தமிழே", "சென் + தமிழே", "செம் + தமிழே"], ans: 0 }
+                ]
+            },
+            {
+                name: "இயல் 2: தமிழ்ச்சொல் வளம்",
+                notes: "தேவநேயப் பாவாணரின் சொல்வளக் கட்டுரையில் தமிழ் மொழியின் தாவர உருப்புகளுக்கான தனித்துவமான பெயர்கள் வழங்கப்பட்டுள்ளன.",
+                quiz: [
+                    { q: "1. 'தமிழ்ச்சொல் வளம்' கட்டுரையின் ஆசிரியர் யார்?", options: ["தேவநேயப் பாவாணர்", "திரு. வி. க", "வ. உ. சி", "உ. வே. சா"], ans: 0 },
+                    { q: "2. நாற்று, தப்பு, பிள்ளை என்பவை எதனைக் குறிக்கும்?", options: ["இலை வகைகள்", "இளம் பயிர் வகைகள்", "பிஞ்சு வகைகள்", "பூவின் நிலைகள்"], ans: 1 }
+                ]
+            }
+        ]
+    },
+    maths: {
+        title: "Mathematics - Class 10",
+        chapters: [
+            {
+                name: "Chapter 1: Relations and Functions",
+                notes: "A relation R from set A to set B is a subset of A × B. A function f: A → B assigns each element of domain A to exactly one element in codomain B.",
+                quiz: [
+                    { q: "1. If n(A) = 3 and n(B) = 2, then n(A × B) is:", options: ["5", "6", "8", "9"], ans: 1 },
+                    { q: "2. An identity function f: A → A is defined by:", options: ["f(x) = x", "f(x) = 0", "f(x) = 1", "f(x) = x²"], ans: 0 },
+                    { q: "3. If f(x) = 2x + 1, what is f(3)?", options: ["5", "6", "7", "8"], ans: 2 }
+                ]
+            }
+        ]
+    }
+};
+
+let currentSubject = 'tamil';
+let currentChapterIdx = 0;
+
+function loadSubject(subKey) {
+    currentSubject = subKey;
+    currentChapterIdx = 0;
+    
+    // Update active nav button
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const subObj = portalData[subKey] || { title: subKey.toUpperCase() + " (Data Pending)", chapters: [] };
+    document.getElementById('subject-title').innerText = subObj.title;
+
+    // Load Chapters
+    const chapListDiv = document.getElementById('chapter-list');
+    chapListDiv.innerHTML = '';
+    
+    if (subObj.chapters.length === 0) {
+        document.getElementById('chapter-content').innerHTML = "<p>Content for this subject will be updated soon.</p>";
+        document.getElementById('quiz-section').innerHTML = "";
+        return;
+    }
+
+    subObj.chapters.forEach((chap, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `chapter-btn ${idx === 0 ? 'active' : ''}`;
+        btn.innerText = chap.name;
+        btn.onclick = (e) => {
+            document.querySelectorAll('.chapter-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderChapter(idx);
+        };
+        chapListDiv.appendChild(btn);
+    });
+
+    renderChapter(0);
+}
+
+function renderChapter(chapIdx) {
+    currentChapterIdx = chapIdx;
+    const chap = portalData[currentSubject].chapters[chapIdx];
+
+    // Render Notes
+    document.getElementById('chapter-content').innerHTML = `
+        <h3>${chap.name}</h3>
+        <p style="margin-top: 0.5rem; line-height: 1.6;">${chap.notes}</p>
+    `;
+
+    // Render Quiz
+    const quizDiv = document.getElementById('quiz-section');
+    let quizHtml = `<h3>Chapter Quiz Assessment</h3>`;
+
+    chap.quiz.forEach((qObj, qIdx) => {
+        quizHtml += `
+            <div class="question-item">
+                <p><strong>${qObj.q}</strong></p>
+                ${qObj.options.map((opt, oIdx) => `
+                    <label class="option-label">
+                        <input type="radio" name="q_${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+            </div>
+        `;
+    });
+
+    quizHtml += `
+        <button class="btn-submit" onclick="gradeQuiz()">Submit Assessment</button>
+        <div id="quiz-score" class="score-display"></div>
+    `;
+
+    quizDiv.innerHTML = quizHtml;
+}
+
+function gradeQuiz() {
+    const chap = portalData[currentSubject].chapters[currentChapterIdx];
+    let score = 0;
+    let total = chap.quiz.length;
+
+    chap.quiz.forEach((qObj, qIdx) => {
+        const selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        if (selected && parseInt(selected.value) === qObj.ans) {
+            score++;
+        }
+    });
+
+    const scoreDiv = document.getElementById('quiz-score');
+    scoreDiv.innerText = `Your Score: ${score} / ${total}`;
+    scoreDiv.style.color = score === total ? '#38a169' : '#e53e3e';
+}
+
+// Initial load
+loadSubject('tamil');
+</script>
+
+</body>
+</html>
